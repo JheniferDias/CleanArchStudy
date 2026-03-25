@@ -1,0 +1,26 @@
+{
+  "id": "1",
+  "name": "Tênis Nike Air",
+  "price": {
+    "current": 149.9,
+    "old": 199.9,
+    "installments": {
+      "quantity": 10,
+      "value": 14.99
+    }
+  },
+  "description": {
+    "text": "Tênis confortável e estiloso."
+  },
+  "images": [
+    { "url": "img1" },
+    { "url": "img2" }
+  ],
+  "reviews": [
+    {
+      "userName": "João",
+      "rating": 5,
+      "comment": "Muito bom!"
+    }
+  ]
+}
