@@ -1,21 +1,11 @@
-//
-//  HeaderView.swift
-//  StudyArchClean
-//
-//  Created by Jhenifer Dias on 19/03/26.
-//
-
 import SwiftUI
 
 // MARK: - Header
 struct HeaderView: View {
     var body: some View {
         HStack {
-            Text("Nome do Produto")
-                .font(.title2)
-                .fontWeight(.bold)
-
-            Spacer()
+            Text("Nome do produto")
+                .font(.system(size: 20, weight: .bold))
 
             HStack(spacing: 16) {
                 Button(action: {}) {
@@ -27,7 +17,6 @@ struct HeaderView: View {
             }
         }
     }
-        
 }
 
 // MARK: - Preview
@@ -35,7 +24,6 @@ struct HeaderView_Previews: PreviewProvider {
     static var previews: some View {
         VStack {
             HeaderView()
-            Spacer()
         }
     }
 }

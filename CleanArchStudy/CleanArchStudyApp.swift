@@ -11,7 +11,11 @@ import SwiftUI
 struct CleanArchStudyApp: App {
     var body: some Scene {
         WindowGroup {
-            PDPView()
+            NavigationStack {
+                PDPView()
+                    .background(Color.white)
+            }
+            .toolbarBackground(.hidden, for: .navigationBar)
         }
     }
 }

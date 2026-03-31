@@ -5,7 +5,6 @@ struct PDPView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 HeaderView()
-                    .background(Color.red)
                 ImageGalleryView()
                 PriceView()
                 InstallmentsView()
@@ -17,7 +16,7 @@ struct PDPView: View {
             }
             .padding()
         }
-        .background(Color.green)
+        .toolbar(.hidden, for: .navigationBar)
     }
 }
 

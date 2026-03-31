@@ -1,29 +1,30 @@
-//
-//  PDPViewModel.swift
-//  StudyArchClean
-//
-//  Created by Jhenifer Dias on 19/03/26.
-//
-
 import SwiftUI
 import Combine
 
 @MainActor
 class PDPViewModel: ObservableObject {
-    
+
     @Published var data: PDPModel?
     @Published var isLoading = false
-    
-    private let worker: PDPWorker
-    
-    init(worker: PDPWorker) {
+    @Published var error: String?
+
+    private let worker: PDPWorkerProtocol
+
+    init(worker: PDPWorkerProtocol) {
         self.worker = worker
     }
-    
+
     func load() {
         Task {
             isLoading = true
-            data = try? await worker.getPDP()
+            error = nil
+
+            do {
+                data = try await worker.getPDP()
+            } catch {
+              let error = "Erro ao carregar produto"
+            }
+
             isLoading = false
         }
     }

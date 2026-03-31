@@ -12,13 +12,16 @@ protocol PDPServiceProtocol {
 }
 
 class PDPServiceMock: PDPServiceProtocol {
-    
+
     func fetchPDP() async throws -> PDPModel {
-        
-        try await Task.sleep(nanoseconds: 1_000_000_000)
-        
-        let model: PDPModel = try JSONLoader.load("pdp_mock")
-        
-        return model
+        try await Task.sleep(nanoseconds: 2_000_000_000)
+
+        guard let url = Bundle.main.url(forResource: "pdp", withExtension: "json") else {
+            throw URLError(.fileDoesNotExist)
+        }
+
+        let data = try Data(contentsOf: url)
+
+        return try JSONDecoder().decode(PDPModel.self, from: data)
     }
 }

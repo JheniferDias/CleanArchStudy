@@ -33,6 +33,10 @@ struct DescriptionProductModel: Decodable {
 
 struct ImageModel: Decodable {
     let url: String
+
+    var urlValue: URL? {
+        URL(string: url)
+    }
 }
 
 struct ReviewModel: Decodable {
